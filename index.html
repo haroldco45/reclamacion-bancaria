@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinterillo Pro - Reclamación Bancaria</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 20px auto; padding: 20px; background-color: #f4f4f4; }
+        .form-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #e74c3c; padding-bottom: 10px; text-align: center; }
+        .section-title { font-weight: bold; margin-top: 20px; color: #e74c3c; text-transform: uppercase; }
+        input, textarea, select { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #27ae60; color: white; padding: 15px 20px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #2ecc71; }
+        .document-preview { margin-top: 30px; padding: 40px; background: #fff; border: 1px solid #000; display: none; }
+        .print-btn { background-color: #2980b9; margin-top: 10px; display: none; }
+        @media print { .form-container, h1, .print-btn { display: none; } .document-preview { display: block; border: none; } }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>TINTERILLO PRO - VIBRAS POSITIVAS</h1>
+    <p><strong>Trámite:</strong> Derecho de Petición por Fraude/Falla en Seguridad Bancaria</p>
+    <hr>
+    
+    <div class="section-title">Datos del Peticionario (Usted)</div>
+    <input type="text" id="nombre" placeholder="Nombre Completo">
+    <input type="text" id="cedula" placeholder="Cédula de Ciudadanía">
+    <input type="text" id="ciudad" placeholder="Ciudad de Residencia" value="Caucasia, Antioquia">
+    <input type="email" id="correo" placeholder="Correo Electrónico para Notificaciones">
+    <input type="text" id="telefono" placeholder="Teléfono de Contacto">
+
+    <div class="section-title">Datos de la Entidad</div>
+    <input type="text" id="banco" value="BANCO DE BOGOTÁ" readonly>
+    <input type="text" id="comercio" value="FALABELLA (Compra de Seguro)" placeholder="Comercio involucrado">
+
+    <div class="section-title">Detalles de la Transacción</div>
+    <input type="date" id="fechaHechos">
+    <input type="text" id="valor" placeholder="Valor Exacto de la Transacción (Ej: $500.000)">
+    <textarea id="descripcion" rows="4" placeholder="Describa brevemente la falla de la clave y el momento del robo..."></textarea>
+
+    <button onclick="generarDocumento()">GENERAR DERECHO DE PETICIÓN PROFESIONAL</button>
+    <button class="print-btn" id="btnImprimir" onclick="window.print()">IMPRIMIR DOCUMENTO (FIRMA Y ENVÍO)</button>
+</div>
+
+<div id="documento" class="document-preview">
+    <p><strong>Ciudad y Fecha:</strong> <span id="p_ciudad_fecha"></span></p>
+    <br>
+    <p><strong>Señores:</strong><br>
+    <strong>SERVICIO AL CLIENTE - <span id="p_banco"></span></strong><br>
+    E. S. D.</p>
+    <br>
+    <p><strong>REF: DERECHO DE PETICIÓN EN INTERÉS PARTICULAR - RECLAMACIÓN POR TRANSACCIÓN NO RECONOCIDA Y FALLA EN PROTOCOLOS DE SEGURIDAD.</strong></p>
+    <br>
+    <p>Yo, <strong><span id="p_nombre"></span></strong>, identificado como aparece al pie de mi firma, en ejercicio del Derecho de Petición consagrado en el Artículo 23 de la Constitución Política de Colombia y la Ley 1437 de 2011, presento la siguiente solicitud basada en los siguientes:</p>
+    
+    <p><strong>HECHOS:</strong></p>
+    <ol>
+        <li>El día <span id="p_fecha"></span>, me disponía a realizar la compra de un seguro automotriz en el portal de Falabella utilizando mis productos financieros con su entidad.</li>
+        <li>Durante el proceso de validación de identidad/clave, el sistema presentó una falla técnica inusual, momento en el cual se ejecutó una transacción no autorizada por valor de <span id="p_valor"></span>.</li>
+        <li><span id="p_descripcion"></span></li>
+        <li>Como consumidor financiero, confío en los sistemas de cifrado y seguridad de su entidad, los cuales fallaron al permitir el retiro/débito de mis fondos sin una validación efectiva que evitara el fraude.</li>
+    </ol>
+
+    <p><strong>PRETENSIONES:</strong></p>
+    <ul>
+        <li><strong>PRIMERA:</strong> Solicito el reintegro inmediato de la suma de <span id="p_valor_2"></span> a mi cuenta, toda vez que la transacción no fue consentida.</li>
+        <li><strong>SEGUNDA:</strong> Solicito copia de los registros de seguridad y logs de la transacción donde se evidencie la IP y el dispositivo desde el cual se autorizó el movimiento.</li>
+        <li><strong>TERCERA:</strong> Se realice una investigación interna sobre la vulnerabilidad del canal digital utilizado durante la falla de la clave.</li>
+    </ul>
+
+    <p><strong>FUNDAMENTOS DE DERECHO:</strong></p>
+    <p>Esta petición se fundamenta en la <strong>Ley 1328 de 2009</strong>, la cual establece la responsabilidad de las entidades financieras de contar con sistemas de seguridad robustos, y en la <strong>Circular Básica Jurídica de la Superintendencia Financiera</strong>, que obliga a los bancos a asumir las pérdidas por transacciones fraudulentas cuando no se demuestra culpa exclusiva del usuario.</p>
+
+    <p><strong>NOTIFICACIONES:</strong></p>
+    <p>Recibiré respuesta en el correo: <span id="p_correo"></span> o en el teléfono <span id="p_telefono"></span>.</p>
+    <br><br>
+    <p>Cordialmente,</p>
+    <br><br>
+    <p>__________________________<br>
+    <strong>FIRMA: <span id="p_nombre_f"></span></strong><br>
+    <strong>C.C. <span id="p_cedula"></span></strong></p>
+</div>
+
+<script>
+function generarDocumento() {
+    const fecha = new Date();
+    const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+    
+    document.getElementById('p_ciudad_fecha').innerText = document.getElementById('ciudad').value + ', ' + fecha.toLocaleDateString('es-CO', opciones);
+    document.getElementById('p_nombre').innerText = document.getElementById('nombre').value;
+    document.getElementById('p_nombre_f').innerText = document.getElementById('nombre').value;
+    document.getElementById('p_cedula').innerText = document.getElementById('cedula').value;
+    document.getElementById('p_banco').innerText = document.getElementById('banco').value;
+    document.getElementById('p_fecha').innerText = document.getElementById('fechaHechos').value;
+    document.getElementById('p_valor').innerText = document.getElementById('valor').value;
+    document.getElementById('p_valor_2').innerText = document.getElementById('valor').value;
+    document.getElementById('p_descripcion').innerText = document.getElementById('descripcion').value;
+    document.getElementById('p_correo').innerText = document.getElementById('correo').value;
+    document.getElementById('p_telefono').innerText = document.getElementById('telefono').value;
+
+    document.getElementById('documento').style.display = 'block';
+    document.getElementById('btnImprimir').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
